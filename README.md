@@ -96,6 +96,46 @@ Please read the [documentation](https://stable-baselines.readthedocs.io/) for mo
 ```shell
 python run_DRL.py
 ```
+
+## Build A Docker Image
+From the repository root, build a runnable image with:
+
+```powershell
+.\scripts\build-image.ps1
+```
+
+Or run Docker directly:
+
+```shell
+docker build -t tp-time:latest .
+```
+
+To start the project inside the container:
+
+```shell
+docker run --rm tp-time:latest
+```
+
+Or use the helper script:
+
+```powershell
+.\scripts\run-image.ps1
+```
+
+To keep the container open after the Python process exits so you can inspect it:
+
+```powershell
+.\scripts\run-image.ps1 -KeepAliveOnExit
+```
+
+To open a shell inside the image directly:
+
+```powershell
+.\scripts\run-image.ps1 -DebugShell
+```
+
+When the container starts, it now prints explicit status lines so you can tell whether `run_DRL.py` started, finished successfully, or failed with a non-zero exit code.
+
 ## Backtesting
 
 Use Quantopian's [pyfolio package](https://github.com/quantopian/pyfolio) to do the backtesting.

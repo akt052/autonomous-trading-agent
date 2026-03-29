@@ -1,0 +1,15 @@
+.git
+.devcontainer
+.idea
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+.mypy_cache
+.DS_Store
+venv
+.venv
+results
+trained_models
+backtesting.ipynb
